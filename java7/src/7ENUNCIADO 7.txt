@@ -1,0 +1,49 @@
+
+################################################  SIMULACRO 7: Xestión de Proxectos Software (Enfoque: ArrayList, Datas/Strings e Herdanza conceptual)
+
+**Descrición xeral:**
+Xestor para equipos de programadores. O sistema asigna desenvolvedores a distintos proxectos tecnolóxicos da empresa.
+
+**------------------------------------------------- 1. Clase Desenvolvedor: -------------------------------------------------**
+**Atributos:**
+
+* `idEmpleado` (String): ID único (ex: "DEV-001"). Privado e non modificable.
+* `nome` (String). Privado.
+* `especialidade` (String): Só permite "Frontend", "Backend", ou "Fullstack". Privado.
+* `seniority` (String): Só permite "Junior", "Mid", "Senior". Privado.
+
+**Construtor:**
+Recibe id, nome e especialidade. O `seniority` inicialízase por defecto a "Junior".
+Se a especialidade non é unha das 3 válidas, lanza `IllegalArgumentException`.
+
+**Método `toString()`:**
+
+* Formato: `[DEV-001] Marcos | Frontend (Junior)`
+
+**------------------------------------------------- 2. Clase Proxecto: -------------------------------------------------**
+**Atributos:**
+
+* `nomeProxecto` (String): Privado e final.
+* `maxProgramadores` (int): Privado e final.
+* `equipoActivo` (ArrayList de Desenvolvedor).
+
+**Métodos públicos:**
+
+* Getters para os dous atributos finais.
+* `getDesenvolvedor(String id) -> Desenvolvedor`: Busca por ID e devolve o obxecto ou `null`.
+* `addDesenvolvedor(Desenvolvedor d) -> int`: Retorna -1 se xa está no proxecto, -2 se o proxecto acadou o máximo de persoal, ou a posición na lista se se insire con éxito.
+* `eliminarDesenvolvedor(String id) -> boolean`: Elimina da lista e devolve `true` se existía.
+* `ascenderDesenvolvedor(String id, String novoSeniority) -> void`: Busca polo ID e cámbialle o seniority. Lanza `DesenvolvedorNonExisteException` se o ID non figura na lista do proxecto.
+* `listarPorEspecialidade(String especialidadeBusca) -> ArrayList<Desenvolvedor>`: Devolve unha nova lista só cos desenvolvedores do proxecto que teñan a especialidade indicada.
+
+**------------------------------------------------- .- EXCEPCIÓN PERSONALIZADA DesenvolvedorNonExisteException: -------------------------------------------------**
+Excepción personalizada (herda de Exception).
+
+**------------------------------------------------- 3. Clase SoftwareManager - Programa principal: -------------------------------------------------**
+**Atributos:**
+
+* `empresa` (String): Privado e final.
+* `proxectos` (ArrayList de Proxecto).
+
+**Funcionamento:**
+O menú clásico con 6 opcións: Crear Proxecto, Asignar Desenvolvedor a un proxecto, Expulsar Desenvolvedor, Ascender Desenvolvedor (cambiar seniority), Filtrar desenvolvedores por especialidade dentro dun proxecto, Mostrar tódolos proxectos e o seu persoal, e Saír.

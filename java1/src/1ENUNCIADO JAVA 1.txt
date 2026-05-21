@@ -1,0 +1,72 @@
+
+------------------------------------------------- SIMULACRO 1: Sistema de Xestion de equipos informaticos dun centro educativo:
+
+Descripcion xeral:
+Queremos desenvolver un pequeño sistema para xestionar os equipos informaticos dun centro educativo y el programa esta organizado por cuatro modulos:
+- equipo.py: Contiene a clase equipo
+- aula.py: contiene a clase Aula
+- mantenementoCentro.py: contiene el programa principal
+- equipoNonExisteError.py: Contiene una excepcion personalizada.
+
+
+------------------------------------------------- 1. Clase equipo: -------------------------------------------------
+
+Deseña a clase equipo con la saiguiente especificacion:
+Atributos:
+-__codigo(str): identificador unico do equipo. E privado e non modificable tras a creacion do obxecto.
+-__procesador(str) marca, xeracion e modelo do procesador. E privado.
+-__ram(int): memoria RAM en GB. E privado
+-__disco(int) capacidade do disco en GB. E privado
+-__estado(str) estado do equipo. So pode tomar un deste tres valores: operativo, avariado, mantemento.
+
+Inicializador:
+Recibe: codigo: str, procesador, str, ram: int, disco: int
+Inicializa o estado inicialmente a "operativo"
+
+Propiedades:
+- Define as propiedades necesarias para manexar os atributos.
+- Supon que os atributos que se pasan por parametro son correctos (non fai falla que se comproben o tipo e o contido) agas o estado
+-A propiedade estado so pode ter valores tipo str.
+- Si se intenta introducir un valor que no corresponde cun estado recoñecido, xerará un valueError.
+
+Metodos publicos:
+- __str__() -> str
+    - Mostrar por pantalla os datos do equipo con siguiente formato: PC01 - AMD RYZEN 7 7524 U | RAM: 16GB | Disco: 512GB | Estado: operativo
+
+------------------------------------------------- 2. Clase Aula: -------------------------------------------------
+Atributos:
+- __nome(str): nome da aula(ex.:"Informatica 1"). E privado e non modificable
+- __get_num_max(): -> int
+- numero_equipos(): -> int (Devuelve el numero de equipos que ten a aula, obtense da lista de equipos.
+- get_equipo(codigo: str): -> Equipo | None (Busca y retorna o obxecto Equipo co codigo indicado pasado por parámetro, se no existe retorna None)
+- add_equipo(equipo: Equipo) -> int (Engade un novo obxecto Equipo a aula, Comproba se existe, e si ya existe un equipo con mesmo codigo, retorna -1, Retorna a posicion na lista na que se inseriu, se a aula esta chea e decir, hai tantos equipos como indica o num_max_equipos, retorna -2)
+- eliminar_equipo(codigo:str) -> bool (Busca e elimina o obxecto Equipo co codigo indicado da lista, retorna true si fue eliminado e False se non existia.
+- cambiar_estado_equipo(codigo: str, novo_estado: str) -> None. (Busca o equipo e modifica o seu estado a un estado valido, se o equipo no existe lanza EquipoNonExisteError)
+- __str__(): (Retorna unha cadea co siguiente formato: "Aula Informatica 1 - 12/15 Equipos rexistrados")
+
+
+------------------------------------------------- .- EXCEPCION PERSONALIZADA EquipoNonExisteError: -------------------------------------------------
+
+Crear unha excepcion personalizada denominada EquipoNonExisteError. Empregarase cuando se intente acceder a un equipo que no existe na aula.
+
+
+------------------------------------------------- 3. Clase MantenementoCentro - Programa principal: -------------------------------------------------
+Atributos:
+- __nome_centro(str): nome do centro (ex.: "Daniel Castelao"). E privado e non modificable.
+- __aulas(list[Aula | None]): lista de aulas. E privada.
+Metodos publicos:
+- get_nome()-> str
+- mostrar_aulas()-> None: Mostra as aulas do centro por pantalla.
+- buscar_aula(nome_aula: str) -> int: Busca un aula na lista de aulas, a traves do nome pasado por parametro. O metodo retorna o indice no que está situado a aula na lista de aulas.
+Constructor:
+Recibe nome: str
+Inicializa a lista baleira de aulas.
+Funcionamiento:
+1. Crear o obxecto MantenementoCentro, que inicialice a lista de aulas.
+2 Amosar un menú repetitivo coas opciones:
+    1. Crear Aula
+    2. Crear equipo (asignandolo a una aula) Solicita os datos do novo equipo crea un obxecto Equipo e engadeo a aula.
+    3. Eliminar equipo (especificando a aula). Solicita codigo e busca o obxecto equipo no aula e elimina o equipo correspondente.
+    4. Cambiar estado dun equipo (especificando a aula). Muda o estado dun equipo, solicitando o codigo e o novo estado.
+    5. Importar os equipos dunha aula.
+    0. Salir

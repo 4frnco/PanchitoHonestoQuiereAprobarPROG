@@ -1,0 +1,50 @@
+
+################################################  SIMULACRO 8: Xestión de Loxística e Envíos (Enfoque: ArrayList e Cálculo numérico)
+
+**Descrición xeral:**
+Programa para organizar os paquetes que van cargar diferentes camións de reparto nunha empresa de transportes.
+
+**------------------------------------------------- 1. Clase Paquete: -------------------------------------------------**
+**Atributos:**
+
+* `codigoRastrexo` (String): Privado e final.
+* `destinatario` (String): Privado.
+* `pesoKg` (double): Privado.
+* `estadoEnvio` (String): "Almacen", "En_Transito", "Entregado". Privado.
+
+**Construtor:**
+Recibe código, destinatario e peso. Se o peso é <= 0, lanza `IllegalArgumentException`. O estado iníciase sempre en "Almacen".
+
+**Método `toString()`:**
+
+* Formato: `Rastrexo: PKG991 - Para: Ana Soto | Peso: 2.5kg | Estado: Almacen`
+
+**------------------------------------------------- 2. Clase CamionReparto: -------------------------------------------------**
+**Atributos:**
+
+* `matriculaCamion` (String): Privado e final.
+* `pesoMaximoSoportado` (double): Máximo de KG que pode levar. Privado, final.
+* `carga` (ArrayList de Paquete).
+
+**Métodos públicos:**
+
+* `getPesoActual() -> double`: Percorre todo o ArrayList sumando o `pesoKg` de cada paquete e devolve o total.
+* `addPaquete(Paquete p) -> int`:
+* Retorna -1 se o paquete xa está cargado no camión.
+* Avalía se ao sumar o peso do novo paquete supérase o `pesoMaximoSoportado`. Se é así, retorna -2 (exceso de peso).
+* Se todo é correcto, engádeo á lista e retorna 1.
+
+
+* `descargarPaquete(String codigo) -> boolean`: Elimina da carga o paquete especificado.
+* `marcarComoEntregado(String codigo) -> void`: Busca o paquete. Se non existe, lanza `PaqueteExtraviadoException`. Se existe, modifica o seu estado a "Entregado".
+
+**------------------------------------------------- .- EXCEPCIÓN PERSONALIZADA PaqueteExtraviadoException: -------------------------------------------------**
+Excepción personalizada (herda de Exception).
+
+**------------------------------------------------- 3. Clase CentroLoxistico - Programa principal: -------------------------------------------------**
+**Atributos:**
+
+* `frotaCamions` (ArrayList de CamionReparto).
+
+**Funcionamento:**
+Menú que permita: Dar de alta un camión (con matrícula e peso máximo tolerado), Cargar un paquete nun camión específico (pedindo os datos numéricos con Scanner e controlando os erros de formato), Descargar paquete, Rexistrar entrega de paquete, e Mostrar un listado de camións co seu peso ocupado vs peso máximo.

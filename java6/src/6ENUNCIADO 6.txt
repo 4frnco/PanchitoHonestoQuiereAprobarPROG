@@ -1,0 +1,50 @@
+
+################################################  SIMULACRO 6: Sistema de Xestión Hospitalaria (Enfoque: POO e Matrices Bidimensionais)
+
+**Descrición xeral:**
+Sistema para xestionar as camas dunha planta de hospital. Neste caso, en lugar dun ArrayList, os pacientes distribúense nunha cuadrícula física de habitacións e camas (Matriz bidimensional).
+
+**------------------------------------------------- 1. Clase Paciente: -------------------------------------------------**
+**Atributos:**
+
+* `sip` (String): Sistema de Identificación de Paciente. Privado e non modificable.
+* `nomePaciente` (String). Privado.
+* `patoloxia` (String). Privado.
+* `graoUrxencia` (int): Valor do 1 ao 3. Privado.
+
+**Construtor:**
+Recibe os 4 parámetros e inicializa o obxecto. Validar no construtor ou setter que o `graoUrxencia` estea entre 1 e 3; se non, lanzar `IllegalArgumentException`.
+
+**Método `toString()`:**
+
+* Formato: `SIP: 998877 - NOME: Laura Gomez | Urxencia: 2 | Patoloxía: Traumatismo`
+
+**------------------------------------------------- 2. Clase PlantaHospital: -------------------------------------------------**
+**Atributos:**
+
+* `nomePlanta` (String): Ex: "Planta Psiquiatría". Privado e final.
+* `camas` (Matriz bidimensional `Paciente[][]`): Matriz para almacenar os pacientes.
+
+**Construtor:**
+Recibe o nome da planta, o número de cuartos (filas) e o número de camas por cuarto (columnas). Inicializa a matriz (estará chea de `null` por defecto).
+
+**Métodos públicos:**
+
+* `ingresarPaciente(int cuarto, int cama, Paciente p) -> void`: Comproba se a posición existe na matriz (se non, `IllegalArgumentException`). Se a posición non é `null`, lanza `CamaOcupadaException`. Se é correcta e está libre, garda ao paciente.
+* `buscarPaciente(String sip) -> String`: Percorre a matriz buscando o SIP. Se o atopa, devolve un String dicindo "O paciente está no cuarto X, cama Y". Se non, devolve "Paciente non atopado".
+* `darAltaPaciente(String sip) -> boolean`: Busca o paciente polo SIP. Se o atopa, pon esa posición da matriz a `null` e devolve `true`. Se non existe, devolve `false`.
+* `contarCamasLibres() -> int`: Conta cantos `null` hai na matriz.
+* `imprimirMapaPlanta() -> void`: Imprime un mapa visual usando `[ L ]` para camas libres e `[ O ]` para camas ocupadas.
+
+**------------------------------------------------- .- EXCEPCIÓN PERSONALIZADA CamaOcupadaException: -------------------------------------------------**
+Excepción propia que se lanzará se se tenta ingresar a un paciente nunha posición da matriz que xa contén un obxecto `Paciente`.
+
+**------------------------------------------------- 3. Clase XestorHospital - Programa principal: -------------------------------------------------**
+Menú con Scanner para xestionar unha única planta:
+
+1. Crear a planta (pedindo o nome, as filas e as columnas).
+2. Ingresar un paciente (pedindo datos, cuarto e cama).
+3. Buscar a situación dun paciente polo seu SIP.
+4. Dar de alta a un paciente.
+5. Ver mapa de ocupación e camas libres.
+6. Saír.

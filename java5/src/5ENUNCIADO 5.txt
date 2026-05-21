@@ -1,0 +1,73 @@
+
+################################################  SIMULACRO 5: Sistema de Xestión dun Taller Mecánico (Enfoque: ArrayList e POO densa)
+
+**Descrición xeral:**
+Queremos desenvolver un sistema completo para xestionar as reparacións dun taller mecánico. O taller divídese en varias "Zonas de Reparación" e cada zona contén os seus vehículos asignados.
+
+**------------------------------------------------- 1. Clase Vehiculo: -------------------------------------------------**
+
+Deseña a clase Vehiculo coa seguinte especificación:
+**Atributos:**
+
+* `matricula` (String): identificador único. Privado e non modificable tras a creación do obxecto.
+* `marca` (String): marca do vehículo. Privado.
+* `modelo` (String): modelo do vehículo. Privado.
+* `estado` (String): estado da reparación. Só pode tomar un destes tres valores: "pendente", "en_reparacion", "rematado". Privado.
+
+**Construtor:**
+Recibe: `matricula`, `marca`, `modelo`.
+Inicializa o estado sempre a "pendente".
+
+**Propiedades/Métodos:**
+
+* Define os getters e setters necesarios.
+* O setter do estado só aceptará valores válidos. Se se intenta introducir un estado non recoñecido, lanzará un `IllegalArgumentException`.
+
+**Método `toString()`:**
+
+* Mostrar os datos con este formato: `[1234-ABC] FORD FOCUS | Estado: en_reparacion`
+
+**------------------------------------------------- 2. Clase ZonaReparacion: -------------------------------------------------**
+
+**Atributos:**
+
+* `nome` (String): nome da zona (ex: "Zona Chapa", "Zona Motor"). Privado e non modificable.
+* `capacidadeMax` (int): número máximo de vehículos que caben. Privado e non modificable.
+* `listaVehiculos` (ArrayList de Vehiculo): vehículos actuais na zona.
+
+**Métodos públicos:**
+
+* `getNome()` e `getCapacidadeMax()`.
+* `numeroVehiculosActuais() -> int`: Devolve cantos vehículos hai na zona.
+* `buscarVehiculo(String matricula) -> Vehiculo`: Retorna o obxecto ou `null` se non existe.
+* `addVehiculo(Vehiculo v) -> int`: Engade o vehículo á lista. Se a zona está chea retorna -2. Se xa existe un vehículo coa mesma matrícula retorna -1. Se se engade correctamente, retorna a posición na que se inseriu.
+* `eliminarVehiculo(String matricula) -> boolean`: Busca e borra o vehículo. Retorna `true` se foi borrado, `false` se non existía.
+* `cambiarEstadoVehiculo(String matricula, String novoEstado) -> void`: Busca o vehículo e muda o seu estado. Se non existe, lanza `VehiculoNonExisteException`.
+* `toString()`: Retorna o formato: `Zona Motor - Ocupación: 4/10 vehículos`.
+
+**------------------------------------------------- .- EXCEPCIÓN PERSONALIZADA VehiculoNonExisteException: -------------------------------------------------**
+
+Crear unha excepción personalizada que herde de `Exception`. Usarase cando se intente acceder, modificar ou eliminar un vehículo que non está na zona.
+
+**------------------------------------------------- 3. Clase XestorTaller - Programa principal: -------------------------------------------------**
+
+**Atributos:**
+
+* `nomeTaller` (String): Privado e final.
+* `zonas` (ArrayList de ZonaReparacion): Lista coas zonas do taller.
+
+**Métodos públicos:**
+
+* `buscarZona(String nomeZona) -> int`: Retorna o índice da zona na lista ou -1.
+* `mostrarZonas() -> void`: Imprime tódalas zonas actuais.
+
+**Funcionamento (Método `main` ou `executarMenu`):**
+
+1. Mostrar un menú repetitivo con Scanner:
+1. Crear Zona de reparación (pide nome e capacidade).
+2. Rexistrar Vehículo (pedindo a zona de destino).
+3. Dar de baixa Vehículo (pedindo a zona e a matrícula).
+4. Cambiar estado dun vehículo.
+5. Listar os vehículos dunha zona específica.
+6. Saír.
+
